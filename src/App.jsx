@@ -69,7 +69,8 @@ export default function App() {
     )
   }
 
-  const handleContinue = async () => {
+  const handleContinue = async (e) => {
+    if (e) e.preventDefault();
     const inputHash = await hashString(name);
     if (inputHash === userName) {
       setCurrentPage(2)
@@ -92,23 +93,25 @@ export default function App() {
 
             <div className="countdown">{timeLeft}</div>
 
-            <div className="input-group">
-              <label htmlFor="name">Enter your first name</label>
-              <input
-                id="name"
-                type="text"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                placeholder="Name"
-                disabled={!!error}
-              />
-            </div>
+            <form onSubmit={handleContinue}>
+              <div className="input-group">
+                <label htmlFor="name">Enter your first name</label>
+                <input
+                  id="name"
+                  type="text"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder="Name"
+                  disabled={!!error}
+                />
+              </div>
 
-            {error ? (
-              <p className="fade-in" style={{ color: 'var(--text-secondary)', marginTop: '1rem' }}>{error}</p>
-            ) : (
-              <button onClick={handleContinue}>Continue</button>
-            )}
+              {error ? (
+                <p className="fade-in" style={{ color: 'var(--text-secondary)', marginTop: '1rem' }}>{error}</p>
+              ) : (
+                <button type="submit">Continue</button>
+              )}
+            </form>
           </div>
         )}
 
